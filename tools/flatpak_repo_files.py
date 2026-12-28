@@ -14,7 +14,7 @@ from pathlib import Path
 
 APP_ID = "io.github.daniel_g_carrasco.pdf-cropper"
 TITLE = "PDF Cropper"
-HOMEPAGE = "https://pdf-cropper.neistar.com"
+HOMEPAGE = "https://pdf-cropper.neitela.com"
 COMMENT = "Crop the white margins of PDF pages, many files at once"
 DESCRIPTION = (
     "PDF Cropper removes the white margins around the content of PDF pages, "

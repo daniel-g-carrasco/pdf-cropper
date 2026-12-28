@@ -20,6 +20,7 @@ from pdf_cropper.cli import build_parser
 from pdf_cropper.core.margins import CropError, MAX_MARGIN_MM, NothingToCrop, clamp_margin, describe
 from pdf_cropper.i18n import _
 
+from .input_style import align_number, load_input_style
 from .winquirks import win_watch_quirks
 
 # GTK 4 GUI
@@ -672,10 +673,10 @@ def run_gui(argv, settings: Settings) -> int:
             spin = Gtk.SpinButton.new_with_range(0.0, MAX_MARGIN_MM, 0.5)
             spin.set_digits(1)
             spin.set_value(self._margin)
-            spin.set_valign(Gtk.Align.CENTER)
             spin.set_tooltip_text(_("White border left around the content"))
             spin.connect("value-changed", self.on_margin_changed)
             unit = Gtk.Label(label="mm")
+            align_number(spin, margin_label, unit)
             unit.set_margin_end(12)
             check = Gtk.CheckButton(label=_("Overwrite existing files"))
             check.connect("toggled", self.on_overwrite_toggled)
@@ -1444,6 +1445,7 @@ def run_gui(argv, settings: Settings) -> int:
                 larger_system_font()
             _mark("startup")
             display = Gdk.Display.get_default()
+            load_input_style(display)
             bundle = getattr(sys, "_MEIPASS", None)
             if bundle:  # icons shipped inside the PyInstaller bundle
                 Gtk.IconTheme.get_for_display(display).add_search_path(

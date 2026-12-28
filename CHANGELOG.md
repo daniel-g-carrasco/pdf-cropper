@@ -3,6 +3,13 @@
 The changes that matter to whoever uses PDF Cropper. The versions up to
 1.1.6 are described in their GitHub releases.
 
+## [1.1.10] - 2026-12-29
+
+### Changed
+
+- The margin field's numbers line up at the end of the field and the text aligns with the label and unit.
+- The project homepage in the Flatpak metadata is pdf-cropper.neitela.com.
+
 ## [1.1.9] - 2026-11-27
 
 ### Fixed
